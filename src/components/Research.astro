@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { researchAreas, threads } from '../data/site';
+import { publications } from '../data/publications';
+const counts = threads.map((t) => ({ ...t, n: publications.filter((p) => p.threads.includes(t.key)).length }));
+const max = Math.max(...counts.map((c) => c.n));
+---
+<section class="sec sec--dark" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Research</span>
+        <h2 class="h2"><span class="rv-mask"><span>Teaching machines to</span></span><span class="rv-mask" style="--d:1"><span>tell <em>real</em> from fake.</span></span></h2>
+        <p class="lead rv">Core research areas — from defending systems against intruders to explaining why a model calls a video fake.</p>
+      </div>
+      <div class="sec-num rv">02 / 08</div>
+    </div>
+
+    <div class="areas">
+      {researchAreas.map((a, i) => (
+        <article class="area rv spotlight" style={`--d:${i}`}>
+          <span class="area__n">0{i + 1}</span>
+          <span class="area__ic"><Icon name={a.icon} /></span>
+          <h3>{a.title}</h3>
+          <p>{a.blurb}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="threads rv" id="threads">
+      <div>
+        <h3 class="sub-h">Research threads</h3>
+        <p class="threads__note">Papers grouped by the problem they tackle. Pick a thread to filter the publication list below.</p>
+      </div>
+      <div class="threads__list">
+        {counts.map((t) => (
+          <button class="thread" data-thread={t.key} type="button">
+            <b>{t.label}</b>
+            <span class="mono">{String(t.n).padStart(2, '0')} papers →</span>
+            <span class="thread__bar"><i style={`--w:${Math.round((t.n / max) * 100)}%`}></i></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

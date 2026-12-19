@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { site, profiles } from '../data/site';
+const words = ['Cyber Security', 'Deepfake Detection', 'Explainable AI', 'Threat Intelligence', 'Database Systems', 'Mentorship', 'Student Affairs', 'Research Guidance'];
+---
+<section class="hero" id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div>
+      <div class="hero__eyebrow rv"><span class="dot"></span>ASSISTANT PROFESSOR <span>/</span> COMPUTER ENGINEERING &amp; IT <span>/</span> VJTI MUMBAI</div>
+      <h1>
+        <span class="rv-mask"><span><span class="dr">Dr.</span>Shraddha</span></span>
+        <span class="rv-mask" style="--d:1"><span><em>Suratkar</em></span></span>
+      </h1>
+      <p class="hero__type rv" style="--d:2">Teaching, mentoring &amp; researching <b id="typer" data-words={JSON.stringify(site.rotatingTopics)}>{site.rotatingTopics[0]}</b></p>
+      <ul class="hero__roles rv" style="--d:3">
+        {site.roles.map((r) => <li>{r}</li>)}
+      </ul>
+      <div class="hero__cta rv" style="--d:4">
+        <a class="btn magnet" href="#research">Explore research <Icon name="arrow" /></a>
+        <a class="btn btn--ghost magnet" href={site.cvUrl} target="_blank" rel="noopener">Download CV <Icon name="download" /></a>
+      </div>
+    </div>
+
+    <div class="portrait" id="portrait">
+      <div class="portrait__frame" id="pframe">
+        <picture>
+          <source type="image/webp" srcset="/images/portrait-640.webp 640w, /images/portrait-1100.webp 1100w" sizes="(max-width: 900px) 86vw, 430px" />
+          <img src="/images/portrait.jpg" width="1100" height="1542" alt={`Portrait of ${site.name}`} fetchpriority="high" />
+        </picture>
+        <div class="portrait__scan"></div>
+        <div class="bbox"><i></i><i></i><i></i><i></i><span class="bbox__tag">✓ AUTHENTIC · NOT A DEEPFAKE</span></div>
+      </div>
+      <div class="portrait__chip chip-a"><span class="ic"><Icon name="user" /></span><span><b>Associate Dean</b><small>STUDENTS AFFAIRS · 2026–</small></span></div>
+      <div class="portrait__chip chip-b"><span class="ic"><Icon name="award" /></span><span><b>Best Teacher</b><small>APPRECIATION · 2023 &amp; 2024</small></span></div>
+      <div class="portrait__meta"><span>ORCID {profiles[0].id}</span><span>SCOPUS {profiles[1].id}</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[...words, ...words].map((w) => <span>{w}</span>)}
+    </div>
+  </div>
+</section>

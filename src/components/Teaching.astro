@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { site, courses, guidance, studentLeadership } from '../data/site';
+const max = Math.max(...guidance.map((g) => g.count));
+const total = guidance.reduce((a, g) => a + g.count, 0);
+---
+<section class="sec sec--tint" id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Teaching &amp; students</span>
+        <h2 class="h2"><span class="rv-mask"><span>From first-year code</span></span><span class="rv-mask" style="--d:1"><span>to <em>doctoral</em> research.</span></span></h2>
+      </div>
+      <div class="sec-num rv">04 / 08</div>
+    </div>
+
+    <div class="teach">
+      <div>
+        <h3 class="sub-h rv">Courses handled</h3>
+        <div class="courses">
+          {courses.map((c, i) => (
+            <div class="course rv" style={`--d:${i % 2}`}>
+              <span class="course__tag" aria-hidden="true">{c.tag}</span>
+              <span class="course__ic"><Icon name={c.icon} /></span>
+              <span><b>{c.name}</b>{c.sub && <small>{c.sub}</small>}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-h rv" id="guidance">Projects guided</h3>
+        <div class="guide rv">
+          <span class="mono" style="color:var(--signal)">{total} PROJECTS & SCHOLARS</span>
+          {guidance.map((g) => (
+            <div class="guide__row">
+              <span>{g.level}</span><b>{g.count}</b>
+              <span class="guide__bar"><i style={`--w:${Math.max(8, Math.round((g.count / max) * 100))}%`}></i></span>
+            </div>
+          ))}
+        </div>
+
+        <h3 class="sub-h rv" id="chapters" style="margin-top:36px">Student chapters, clubs &amp; mentoring</h3>
+        <ul class="roles">
+          {studentLeadership.map((r) => (
+            <li class="rv"><b>{r.role}</b><span>{r.what}</span>{r.when && <span class="mono">{r.when}</span>}</li>
+          ))}
+        </ul>
+        <div class="note rv">
+          <b>Students —</b> for academic queries, project discussions or student-affairs matters, write in from your institute email to <a href={'mailto:' + site.email}>{site.email}</a> with your name, programme and year.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

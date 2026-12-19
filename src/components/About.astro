@@ -1,0 +1,57 @@
+---
+import { site, stats, qualifications, appointments } from '../data/site';
+---
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">About</span>
+        <h2 class="h2"><span class="rv-mask"><span>A decade of <em>teaching,</em></span></span><span class="rv-mask" style="--d:1"><span>research &amp; service.</span></span></h2>
+      </div>
+      <div class="sec-num rv">01 / 08</div>
+    </div>
+
+    <div class="stats" id="stats">
+      {stats.map((s, i) => (
+        <div class="stat rv" style={`--d:${i % 4}`}>
+          <div class="stat__n"><span class="count" data-to={s.value}>0</span>{s.suffix && <sup>{s.suffix}</sup>}</div>
+          <div class="stat__l">{s.label}</div>
+          {s.note && <div class="stat__note">{s.note}</div>}
+        </div>
+      ))}
+    </div>
+
+    <div class="about" style="margin-top: clamp(60px, 8vw, 110px)">
+      <div>
+        <p class="about__quote rv">{site.firstName} is a <em>dedicated academician</em> at VJTI Mumbai whose work spans the classroom, the research lab and the campus itself.</p>
+        <p class="lead rv" style="margin-top:24px">{site.summary}</p>
+        <p class="lead rv">Her research sits where security meets machine learning — detecting manipulated media, modelling intruder behaviour and making AI decisions explainable. Outside the lab she serves as Associate Dean for Students Affairs and Rector of the Girls' Hostel.</p>
+        <div class="about__sign rv">
+          <img src="/images/portrait-640.webp" alt="" width="54" height="54" loading="lazy" />
+          <span><b>{site.name}</b><small>({site.marriedName}) · {site.instituteShort}</small></span>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub-h rv">Qualifications</h3>
+        <div class="degrees">
+          {qualifications.map((q, i) => (
+            <div class="degree rv" style={`--d:${i}`}>
+              <span class="degree__d">{q.degree}</span>
+              <span><b>{q.field}</b><small>{q.place}</small></span>
+            </div>
+          ))}
+        </div>
+        <h3 class="sub-h rv" id="appointments">Appointments</h3>
+        <ol class="tl">
+          {appointments.map((a, i) => (
+            <li class={'rv' + (a.current ? ' now' : '')} style={`--d:${i}`}>
+              <span class="mono">{a.tenure}</span>
+              <b>{a.role}</b>
+              <small>{a.org}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

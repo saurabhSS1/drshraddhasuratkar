@@ -1,0 +1,23 @@
+---
+import { gallery } from '../data/site';
+---
+<section class="sec sec--tint" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Moments</span>
+        <h2 class="h2"><span class="rv-mask"><span>Life at <em>VJTI.</em></span></span></h2>
+        <p class="lead rv">Hackathons, orientations, farewells and festivals — the campus moments behind the CV.</p>
+      </div>
+      <div class="sec-num rv">07 / 08</div>
+    </div>
+    <div class="gal">
+      {gallery.map((g, i) => (
+        <button class="gal__it rv" style={`--d:${i % 3}`} data-i={i} data-src={g.src} data-title={g.title} data-cap={g.caption} aria-label={'Open photo: ' + g.title}>
+          <img src={g.src} width={g.w} height={g.h} alt={g.title + ' — ' + g.caption} loading="lazy" decoding="async" />
+          <span class="gal__cap"><b>{g.title}</b><small>{g.caption}</small></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

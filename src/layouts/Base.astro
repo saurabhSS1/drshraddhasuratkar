@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, profiles, designer } from '../data/site';
+import { sortedPubs } from '../data/publications';
+
+const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'research', label: 'Research' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'teaching', label: 'Teaching' },
+  { id: 'leadership', label: 'Leadership' },
+  { id: 'honours', label: 'Honours' },
+  { id: 'gallery', label: 'Gallery' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const cmd = [
+  ...nav.map((n) => ({ g: 'Sections', t: n.label, h: '#' + n.id, k: 'Go' })),
+  { g: 'Actions', t: 'Download CV (PDF)', h: site.cvUrl, k: 'PDF' },
+  { g: 'Actions', t: 'Write an email', h: 'mailto:' + site.email, k: 'Mail' },
+  ...profiles.map((p) => ({ g: 'Researcher profiles', t: p.name + ' — ' + p.id, h: p.url, k: 'Open' })),
+  ...sortedPubs.map((p, i) => ({ g: 'Publications', t: p.title, h: '#pub-' + i, k: p.date.slice(0, 4) })),
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.shortName,
+  honorificPrefix: 'Dr.',
+  jobTitle: site.title,
+  url: site.url,
+  image: site.url + '/images/portrait.jpg',
+  email: 'mailto:' + site.email,
+  worksFor: { '@type': 'CollegeOrUniversity', name: site.institute, url: site.instituteUrl },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Veermata Jijabai Technological Institute (VJTI), Mumbai' },
+    { '@type': 'CollegeOrUniversity', name: 'Savitribai Phule Pune University' },
+  ],
+  knowsAbout: ['Cyber Security', 'Deepfake Detection', 'Explainable AI', 'AI-driven Threat Detection', 'Database Management Systems'],
+  sameAs: profiles.map((p) => p.url),
+};
+const title = `${site.shortName} — Assistant Professor, Computer Engineering & IT · VJTI Mumbai`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={site.description} />
+  <link rel="canonical" href={site.url + '/'} />
+  <meta name="theme-color" content="#0a0e1a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={site.description} />
+  <meta property="og:url" content={site.url + '/'} />
+  <meta property="og:image" content={site.url + '/images/og.jpg'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="/images/portrait-640.webp" media="(max-width: 700px)" />
+  <link rel="preload" as="image" href="/images/portrait-1100.webp" media="(min-width: 701px)" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('ss-seen')) document.documentElement.classList.add('seen'); } catch (e) {}
+  </script>
+  <style is:inline>
+    html:not(.js) .loader { display: none; }
+    html:not(.js) .rv { opacity: 1; transform: none; }
+    html:not(.js) .rv-mask > span { transform: none; }
+  </style>
+</head>
+<body class="locked">
+  <!-- Loader: "secure session" handshake -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__half loader__half--t"></div>
+    <div class="loader__half loader__half--b"></div>
+    <div class="loader__inner">
+      <div class="loader__box">
+        <div class="loader__log" id="ldLog"></div>
+        <div class="loader__name" id="ldName" data-final="Dr. Shraddha Suratkar">Dr. Shraddha Suratkar</div>
+        <div class="loader__bar"><i id="ldBar"></i></div>
+        <div class="loader__meta"><span>VJTI · CE &amp; IT <span class="loader__grant">· ACCESS GRANTED</span></span><b id="ldPct">000%</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand__mark">Ss</span>
+        <span class="brand__txt">Dr. Shraddha Suratkar<small>VJTI · COMPUTER ENGG &amp; IT</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          {nav.map((n) => <li><a href={'#' + n.id} data-nav={n.id}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="nav__tools">
+        <button class="kbtn" id="cmdOpen" aria-label="Search the site"><Icon name="search" class="" /><span>Search</span><kbd>⌘K</kbd></button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    {nav.map((n, i) => <a href={'#' + n.id} style={`transition-delay:${120 + i * 50}ms`}><span>0{i + 1}</span>{n.label}</a>)}
+    <div class="mmenu__foot">{site.email}</div>
+  </div>
+
+  <main id="top">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot__big" aria-hidden="true">Shraddha <em>Suratkar</em></p>
+      <div class="foot__row">
+        <div>© {new Date().getFullYear()} {site.name}. {site.institute}.</div>
+        <div class="foot__links">
+          {nav.slice(0, 6).map((n) => <a href={'#' + n.id}>{n.label}</a>)}
+          <a href={site.cvUrl} target="_blank" rel="noopener">CV</a>
+        </div>
+        <div class="credit" id="credit">
+          Designed &amp; developed by <button type="button" aria-haspopup="true">{designer.name}</button>
+          <div class="credit__card" role="dialog" aria-label="Developer contact">
+            <small>DESIGN · DEVELOPMENT</small>
+            <b>{designer.name}</b>
+            <a href={'tel:' + designer.phoneRaw}><Icon name="phone" />{designer.phone}</a>
+            <a href={'mailto:' + designer.email}><Icon name="mail" />{designer.email}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command palette -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="cmdk__box">
+      <div class="cmdk__in"><Icon name="search" /><input id="cmdIn" placeholder="Search sections, papers, profiles…" autocomplete="off" /><kbd>ESC</kbd></div>
+      <ul class="cmdk__list" id="cmdList"></ul>
+    </div>
+  </div>
+  <script type="application/json" id="cmdData" set:html={JSON.stringify(cmd)} />
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb__btn lb__x" id="lbX" aria-label="Close"><Icon name="close" /></button>
+    <button class="lb__btn lb__p" id="lbP" aria-label="Previous"><Icon name="left" /></button>
+    <button class="lb__btn lb__n" id="lbN" aria-label="Next"><Icon name="right" /></button>
+    <figure><img id="lbImg" alt="" /><figcaption><b id="lbT"></b><small id="lbC"></small></figcaption></figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span></span></div>
+  <button class="totop" id="totop" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /></svg>
+    <Icon name="up" class="ar" />
+  </button>
+
+  <script>
+    import { boot } from '../scripts/main';
+    boot();
+  </script>
+</body>
+</html>

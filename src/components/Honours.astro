@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { honours } from '../data/site';
+---
+<section class="sec" id="honours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Honours &amp; development</span>
+        <h2 class="h2"><span class="rv-mask"><span>Recognised, certified,</span></span><span class="rv-mask" style="--d:1"><span><em>always</em> learning.</span></span></h2>
+      </div>
+      <div class="sec-num rv">06 / 08</div>
+    </div>
+    <div class="hon">
+      {honours.map((y) => (
+        <div class="hon__yr">
+          <div class="hon__y rv">{y.year}</div>
+          <div class="hon__items">
+            {y.items.map((it, i) => (
+              <div class={'hon__it rv ' + it.kind} style={`--d:${i}`}>
+                <span class="hon__ic"><Icon name={it.kind} /></span>
+                <span><b>{it.t}</b>{it.d && <small>{it.d}</small>}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

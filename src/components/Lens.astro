@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const lenses = [
+  {
+    key: 'students', label: 'Student', sub: 'Courses, mentoring, chapters',
+    text: 'Courses she teaches, how she guides projects from B.Tech to Ph.D., the student chapters she advises — and the right way to reach her.',
+    links: [
+      { k: '01', t: 'Courses taught', h: '#teaching' },
+      { k: '02', t: 'Project & research guidance', h: '#guidance' },
+      { k: '03', t: 'Clubs & student chapters', h: '#chapters' },
+      { k: '04', t: 'Get in touch', h: '#contact' },
+    ],
+  },
+  {
+    key: 'academics', label: 'Academic or researcher', sub: 'Research, papers, profiles',
+    text: 'Research directions in cyber security, deepfake detection and explainable AI — with every paper, DOI and ready-to-copy citation in one place.',
+    links: [
+      { k: '01', t: 'Research areas & threads', h: '#research' },
+      { k: '02', t: 'Publications with citations', h: '#publications' },
+      { k: '03', t: 'ORCID, Scopus, Scholar & WoS', h: '#profiles' },
+      { k: '04', t: 'Professional memberships', h: '#memberships' },
+    ],
+  },
+  {
+    key: 'panels', label: 'Institution or interview panel', sub: 'Roles, governance, honours',
+    text: 'A decade of service at VJTI — academic appointments, accreditation and governance work, external examination duties, honours and the full CV.',
+    links: [
+      { k: '01', t: 'Appointments & qualifications', h: '#about' },
+      { k: '02', t: 'Accreditation & governance', h: '#leadership' },
+      { k: '03', t: 'Honours & certifications', h: '#honours' },
+      { k: '04', t: 'Download the CV (PDF)', h: site.cvUrl, ext: true },
+    ],
+  },
+];
+---
+<section class="lens" aria-labelledby="lensQ">
+  <div class="wrap">
+    <div class="lens__card rv">
+      <div>
+        <span class="eyebrow">Choose your lens</span>
+        <h2 class="lens__q" id="lensQ">Who's visiting today?</h2>
+        <div class="lens__tabs" role="tablist" aria-label="Visitor type">
+          {lenses.map((l, i) => (
+            <button class="lens__tab" role="tab" id={'lt-' + l.key} aria-controls={'lp-' + l.key} aria-selected={i === 0 ? 'true' : 'false'} data-lens={l.key}>
+              <span><b>I'm a{l.label.match(/^[AEIOU]/i) ? 'n' : ''} {l.label.toLowerCase()}</b><small>{l.sub}</small></span>
+              <span class="k">0{i + 1}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        {lenses.map((l, i) => (
+          <div class={'lens__panel' + (i === 0 ? ' on' : '')} role="tabpanel" id={'lp-' + l.key} aria-labelledby={'lt-' + l.key}>
+            <p>{l.text}</p>
+            <div class="lens__links">
+              {l.links.map((x) => (
+                <a class="lens__link" href={x.h} {...(x.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span class="mono">{x.k}</span>
+                  <b>{x.t}<Icon name={x.ext ? 'download' : 'ext'} /></b>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

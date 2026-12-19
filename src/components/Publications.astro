@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { threads } from '../data/site';
+import { sortedPubs } from '../data/publications';
+const nJ = sortedPubs.filter((p) => p.type === 'journal').length;
+const nC = sortedPubs.length - nJ;
+---
+<section class="sec" id="publications">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Publications</span>
+        <h2 class="h2"><span class="rv-mask"><span>Papers &amp; <em>proceedings.</em></span></span></h2>
+        <p class="lead rv">{nJ} journal articles and {nC} conference papers with IEEE, Springer Nature and Taylor &amp; Francis. Open any paper, or copy its citation in one click.</p>
+      </div>
+      <div class="sec-num rv">03 / 08</div>
+    </div>
+
+    <div class="pubs__tools rv">
+      <div class="seg" role="group" aria-label="Publication type">
+        <button class="on" data-type="all">All<span class="c">{sortedPubs.length}</span></button>
+        <button data-type="journal">Journals<span class="c">{nJ}</span></button>
+        <button data-type="conference">Conferences<span class="c">{nC}</span></button>
+      </div>
+      <label class="search"><Icon name="search" /><span class="sr-only">Search publications</span><input id="pubSearch" type="search" placeholder="Search titles, venues, years…" /></label>
+    </div>
+    <div class="chips rv" role="group" aria-label="Research thread">
+      <button class="chip on" data-thread="all">All threads</button>
+      {threads.map((t) => <button class="chip" data-thread={t.key}>{t.label}</button>)}
+    </div>
+    <div class="pubs__count" id="pubCount" aria-live="polite"></div>
+
+    <ol class="pub-list" id="pubList">
+      {sortedPubs.map((p, i) => (
+        <li class="pub rv" id={'pub-' + i} data-type={p.type} data-threads={p.threads.join(' ')} data-text={(p.title.replace(/deep[- ]fake/ig, 'deepfake') + ' ' + p.title + ' ' + p.venue + ' ' + (p.publisher ?? '') + ' ' + p.date.slice(0, 4)).toLowerCase()}>
+          <div>
+            <div class="pub__y">{p.date.slice(0, 4)}</div>
+            <span class="pub__type">{p.type}</span>
+          </div>
+          <div>
+            <h3 data-title={p.title}>{p.title}</h3>
+            <p class="pub__venue">{p.venue}{p.pages && <> · {p.pages}</>}</p>
+            <div class="badges">
+              {p.status && <span class="badge badge--acc">{p.dateLabel}</span>}
+              {p.publisher && <span class="badge">{p.publisher}</span>}
+              {p.quartile && <span class={'badge' + (p.quartile.startsWith('Q1') ? ' badge--q1' : '')}>{p.quartile}</span>}
+              {p.indexing && <span class="badge">{p.indexing}</span>}
+              {p.doi && <span class="badge">DOI {p.doi}</span>}
+            </div>
+          </div>
+          <div class="pub__act">
+            {p.url && <a class="ibtn" href={p.url} target="_blank" rel="noopener">Read <Icon name="ext" /></a>}
+            <button class="ibtn cite" data-cite={p.citation}>Cite <Icon name="copy" /></button>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <button class="pubs__more" id="pubMore" type="button">Show all {sortedPubs.length} publications <Icon name="arrow" /></button>
+    <p class="pubs__empty" id="pubEmpty">No papers match that search. Try another word or clear the filters.</p>
+  </div>
+</section>

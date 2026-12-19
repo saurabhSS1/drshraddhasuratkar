@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<section class="sec sec--dark" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="eyebrow rv">Contact</span>
+        <h2 class="h2"><span class="rv-mask"><span>Let's <em>talk.</em></span></span></h2>
+        <p class="lead rv">For research collaboration, guest lectures, examination duties, student guidance or interviews — email is the best way to reach her.</p>
+        <a class="contact__mail rv" href={'mailto:' + site.email}>{site.email}</a>
+        <div class="contact__card rv">
+          <span class="ic"><Icon name="pin" /></span>
+          <span>{site.address.line1}<br />{site.address.line2}<br />{site.address.line3}<br /><a href={site.address.mapUrl} target="_blank" rel="noopener">Open in Maps →</a></span>
+        </div>
+        <div class="contact__card rv">
+          <span class="ic"><Icon name="download" /></span>
+          <span>Full curriculum vitae<br /><a href={site.cvUrl} target="_blank" rel="noopener">Download CV (PDF) →</a></span>
+        </div>
+      </div>
+
+      <form class="form rv" id="mailForm" novalidate>
+        <div class="field"><input id="fName" name="name" placeholder=" " required autocomplete="name" /><label for="fName">Your name</label></div>
+        <div class="field"><input id="fOrg" name="org" placeholder=" " autocomplete="organization" /><label for="fOrg">Institute / organisation</label></div>
+        <div class="field">
+          <select id="fType" name="type">
+            <option>Research collaboration</option>
+            <option>Student query</option>
+            <option>Guest lecture / invited talk</option>
+            <option>Examination / academic duty</option>
+            <option>Interview / media</option>
+            <option>Other</option>
+          </select>
+          <label for="fType">Regarding</label>
+        </div>
+        <div class="field"><textarea id="fMsg" name="msg" placeholder=" " required></textarea><label for="fMsg">Message</label></div>
+        <button class="btn magnet" type="submit">Compose email <Icon name="arrow" /></button>
+        <p class="form__hint">Next, choose how you'd like to send it.</p>
+
+        <div class="sendvia" id="sendVia" hidden>
+          <span class="sendvia__ok"><Icon name="check" /></span>
+          <h3>Your message is ready.</h3>
+          <p>Choose how you'd like to send it to <b>{site.email}</b>.</p>
+          <div class="sendvia__opts">
+            <a class="sv" id="svGmail" href="#" target="_blank" rel="noopener"><span class="sv__ic sv__ic--g">G</span><span><b>Gmail</b><small>Opens in your browser</small></span><Icon name="ext" /></a>
+            <a class="sv" id="svOutlook" href="#" target="_blank" rel="noopener"><span class="sv__ic sv__ic--o">O</span><span><b>Outlook</b><small>Outlook.com or Office 365</small></span><Icon name="ext" /></a>
+            <a class="sv" id="svApp" href="#"><span class="sv__ic"><Icon name="mail" /></span><span><b>Email app</b><small>Mail, Gmail app, Outlook app…</small></span><Icon name="arrow" /></a>
+            <button class="sv" id="svCopy" type="button"><span class="sv__ic"><Icon name="copy" /></span><span><b>Copy message</b><small>Paste it into any email</small></span><Icon name="arrow" /></button>
+          </div>
+          <button class="sendvia__back" id="svBack" type="button"><Icon name="left" /> Edit message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

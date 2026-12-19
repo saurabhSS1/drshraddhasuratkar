@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { memberships, socialService, profiles } from '../data/site';
+---
+<section class="sec" id="memberships">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Memberships &amp; giving back</span>
+        <h2 class="h2"><span class="rv-mask"><span>Part of a wider <em>community.</em></span></span></h2>
+      </div>
+      <div class="sec-num rv">08 / 08</div>
+    </div>
+    <div class="mem-grid">
+      <div>
+        <h3 class="sub-h rv">Professional bodies</h3>
+        <div class="mems">
+          {memberships.map((m, i) => (
+            <div class="mem rv" style={`--d:${i}`}><b>{m.name}</b><span>{m.full}</span><small>{m.grade}</small></div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h3 class="sub-h rv">Social responsibility</h3>
+        <ul class="give">
+          {socialService.map((s, i) => (
+            <li class="rv" style={`--d:${i}`}><span class="hon__ic"><Icon name="heart" /></span><span><b>{s.t}</b><small>{s.d}</small></span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div id="profiles">
+      <h3 class="sub-h rv" style="margin-top:70px">Researcher identifiers</h3>
+      <div class="profiles" style="margin-top:0">
+        {profiles.map((p, i) => (
+          <a class="prof rv" style={`--d:${i}`} href={p.url} target="_blank" rel="noopener">
+            <b>{p.name}<Icon name="ext" /></b>
+            <span class="mono">{p.id}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

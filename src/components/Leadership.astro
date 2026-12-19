@@ -1,0 +1,41 @@
+---
+import { qualityAssurance, committees, externalService } from '../data/site';
+---
+<section class="sec sec--dark" id="leadership">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Leadership &amp; service</span>
+        <h2 class="h2"><span class="rv-mask"><span>Building the institute</span></span><span class="rv-mask" style="--d:1"><span><em>beyond</em> the classroom.</span></span></h2>
+        <p class="lead rv">Accreditation, governance, student welfare and public-examination duties — for VJTI, the State of Maharashtra and fellow universities.</p>
+      </div>
+      <div class="sec-num rv">05 / 08</div>
+    </div>
+
+    <div class="lead-grid">
+      <div>
+        <h3 class="sub-h rv">Quality assurance &amp; accreditation</h3>
+        <div class="qa">
+          {qualityAssurance.map((q, i) => (
+            <div class="qa__item rv" style={`--d:${i}`}><span class="mono">{q.role}</span><span>{q.what}</span></div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h3 class="sub-h rv">Institute committees</h3>
+        <div class="cloud rv">
+          {committees.map((c) => <span>{c}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="ext">
+      <h3 class="sub-h rv">External academic, examination &amp; public service</h3>
+      <ul class="ext__list">
+        {externalService.map((e, i) => (
+          <li class="rv" style={`--d:${i % 2}`}><b>{e.role}</b><span>{e.what}</span>{e.when && <span class="mono">{e.when}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
