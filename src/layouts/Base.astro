@@ -41,7 +41,7 @@ const ld = {
   knowsAbout: ['Cyber Security', 'Deepfake Detection', 'Explainable AI', 'AI-driven Threat Detection', 'Database Management Systems'],
   sameAs: profiles.map((p) => p.url),
 };
-const title = `${site.shortName} — Assistant Professor, Computer Engineering & IT · VJTI Mumbai`;
+const title = `${site.displayName} — Assistant Professor, Computer Engineering & IT · VJTI Mumbai`;
 ---
 <!doctype html>
 <html lang="en">
@@ -96,7 +96,7 @@ const title = `${site.shortName} — Assistant Professor, Computer Engineering &
     <div class="nav__bar">
       <a href="#top" class="brand" aria-label="Home">
         <span class="brand__mark">Ss</span>
-        <span class="brand__txt">Dr. Shraddha Suratkar<small>VJTI · COMPUTER ENGG &amp; IT</small></span>
+        <span class="brand__txt">{site.displayName}<small>VJTI · COMPUTER ENGG &amp; IT</small></span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav__links">

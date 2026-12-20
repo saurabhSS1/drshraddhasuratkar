@@ -7,6 +7,7 @@ export const site = {
   url: 'https://drshraddhasuratkar.com',
   name: 'Dr. Shraddha Sunil Suratkar',
   shortName: 'Dr. Shraddha Suratkar',
+  displayName: 'Dr. Shraddha Sunil Suratkar (Shinde)',
   firstName: 'Shraddha',
   lastName: 'Suratkar',
   marriedName: 'Shinde',
