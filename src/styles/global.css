@@ -492,8 +492,8 @@ section { position: relative; scroll-margin-top: 20px; }
 
 /* ───────── Footer ───────── */
 .foot { background: #070a13; color: #aeb5c9; padding: 80px 0 30px; overflow: hidden; }
-.foot__big { font-family: var(--serif); font-size: clamp(2.8rem, 11.5vw, 10.5rem); line-height: .85; letter-spacing: -.04em; color: #fff; margin: 0 0 50px; white-space: nowrap; }
-.foot__big em { font-style: italic; background: linear-gradient(100deg, #fff 5%, #ffd0dd 40%, var(--rose) 75%, #ffb3c8); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.foot__big { font-family: var(--serif); font-size: clamp(2.8rem, 11.5vw, 10.5rem); line-height: .85; letter-spacing: -.035em; color: #fff; margin: 0 0 50px; white-space: nowrap; }
+.foot__big em { font-style: normal; background: linear-gradient(100deg, #fff 5%, #ffd0dd 40%, var(--rose) 75%, #ffb3c8); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid var(--line-d); font-size: .88rem; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .foot__links a:hover { color: var(--signal); }
